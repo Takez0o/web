@@ -1,5 +1,5 @@
 # Nasadí složku site/ na GitHub Pages.
-# Spouští se po každé změně webu v main, ručně, nebo z workflow „Ovládání odpočtu“.
+# Spouští se po každé změně webu v main nebo ručně. Web je jen přesměrování.
 #
 # Příprava a nasazení jsou dva samostatné joby: nasazení tak vždy najde hotový
 # balík webu. Kdyby ho GitHub přesto ještě nezaevidoval, nasazení se jednou zopakuje.
