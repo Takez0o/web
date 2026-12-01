@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Něco se chystá…</title>
-<meta name="description" content="Gymnázium Postupická. Něco se chystá. Odhalení 9. 12. 2026 v 10:00.">
+<meta name="description" content="Gymnázium Postupická. Něco se chystá. Odhalení 8. 12. 2026 v 10:00.">
 <meta name="theme-color" content="#070707">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://vyskocilovi.cz/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:url" content="https://vyskocilovi.cz/">
 <meta property="og:title" content="Něco se chystá…">
-<meta property="og:description" content="Odhalení 9. 12. 2026 v 10:00. Jste připraveni?">
+<meta property="og:description" content="Odhalení 8. 12. 2026 v 10:00. Jste připraveni?">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,11 +70,11 @@
       <rect class="redact" x="120" y="176" width="246" height="22" rx="2"/>
       <text x="48" y="192" class="t-s">TITUL</text>
       <text x="48" y="236" class="t-s">SCÉNA</text>
-      <text x="48" y="258" class="t-l">9</text>
+      <text x="48" y="258" class="t-l" id="clapScene">8</text>
       <text x="228" y="236" class="t-s">ZÁBĚR</text>
-      <text x="228" y="258" class="t-l">12</text>
+      <text x="228" y="258" class="t-l" id="clapTake">12</text>
       <text x="48" y="288" class="t-s">PROJEKCE</text>
-      <text x="48" y="314" class="t-l">09 · 12 · 2026</text>
+      <text x="48" y="314" class="t-l" id="clapDate">08 · 12 · 2026</text>
     </g>
     <g class="arm">
       <rect class="ln" x="30" y="90" width="360" height="34" rx="3"/>
@@ -144,7 +144,7 @@
 
     <div class="reveal">
       <span class="k label" id="endLabel">Odhalení</span>
-      <time class="v" id="endText" datetime="2026-12-09T10:00:00+01:00"><span id="endDate">středa 9. prosince 2026</span> <span class="nw" id="endTime">v 10:00</span></time>
+      <time class="v" id="endText" datetime="2026-12-08T10:00:00+01:00"><span id="endDate">úterý 8. prosince 2026</span> <span class="nw" id="endTime">v 10:00</span></time>
       <span class="tz label" id="tzText">pražský čas · SEČ</span>
     </div>
 
@@ -153,7 +153,7 @@
   </main>
 
   <footer class="wrap label">
-    <span>9. 12. 2026</span>
+    <span id="footDate">8. 12. 2026</span>
     <span aria-hidden="true">·</span>
     <span>Gymnázium Postupická</span>
   </footer>

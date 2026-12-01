@@ -1,6 +1,6 @@
 # Tajný odpočet – Gymnázium Postupická
 
-Odpočet k odhalení, které proběhne 9. 12. 2026 v 10:00 pražského času.
+Odpočet k odhalení, které proběhne 8. 12. 2026 v 10:00 pražského času.
 
 - Veřejná stránka: https://vyskocilovi.cz/
 - Správa pro pořadatele: https://vyskocilovi.cz/sprava/
@@ -14,7 +14,7 @@ Web je statický a hostuje ho GitHub Pages. Aktuální stav odpočtu je v soubor
 | Pole | Význam |
 |---|---|
 | `startedAt` | Kdy pořadatel odpočet spustil (UTC), nebo `null`, když ještě neběží |
-| `endAt` | Pevný čas odhalení, ISO 8601 s posunem, výchozí `2026-12-09T10:00:00+01:00` |
+| `endAt` | Pevný čas odhalení, ISO 8601 s posunem, výchozí `2026-12-08T10:00:00+01:00` |
 | `endMessage` | Zpráva, která se ukáže na nule, nejvýš 400 znaků |
 | `plannedStart` | Plánovaný den spuštění, zobrazí se před spuštěním |
 | `updatedAt` | Kdy se stav naposledy změnil |
@@ -42,7 +42,7 @@ Web záměrně neprozrazuje, co se odhalí.
    - **Spustit odpočet**: zapne odpočet do pevného času odhalení.
    - **Jen upravit konec nebo zprávu**: změní čas odhalení nebo zprávu a stav nechá být.
    - **Vrátit do stavu před spuštěním**: odpočet znovu schová.
-3. Čas (např. `9.12.2026 10:00`, pražský čas) a zprávu vyplň jen při změně.
+3. Čas (např. `8.12.2026 10:00`, pražský čas) a zprávu vyplň jen při změně.
 4. Potvrď zeleným **Run workflow**. Běh trvá asi minutu a půl. Nasazení vyčistí
    mezipaměť GitHub Pages, takže nový stav je hned venku a otevřené stránky
    si ho načtou nejpozději do 15 sekund.

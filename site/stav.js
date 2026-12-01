@@ -10,10 +10,10 @@
   var FETCH_TIMEOUT = 8000;
 
   /* Výchozí stav, když se stav.json nepodaří načíst. Odpovídá zadání:
-   * odhalení 9. 12. 2026 v 10:00 pražského času, ruční spuštění 7. 12. */
+   * odhalení 8. 12. 2026 v 10:00 pražského času, ruční spuštění 7. 12. */
   var DEFAULTS = {
     startedAt: null,
-    endAt: "2026-12-09T10:00:00+01:00",
+    endAt: "2026-12-08T10:00:00+01:00",
     endMessage: "Tajemství právě zaznělo ve školním rozhlase.",
     plannedStart: "2026-12-07",
     updatedAt: null
@@ -121,7 +121,7 @@
     return "";
   }
 
-  /* Vrací { date: "středa 9. prosince 2026", time: "10:00", zone: "SEČ" }, nebo null bez podpory Intl. */
+  /* Vrací { date: "úterý 8. prosince 2026", time: "10:00", zone: "SEČ" }, nebo null bez podpory Intl. */
   function formatEnd(iso) {
     if (!formatters) return null;
     var d = new Date(Date.parse(iso));

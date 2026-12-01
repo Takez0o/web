@@ -26,7 +26,7 @@
   var HEADLINE = { loading: "Něco se chystá…", waiting: "Něco se chystá…", running: "Už se to blíží…", ended: "Je to tady." };
   var TEASERS = {
     loading: ["Jste připraveni?"],
-    waiting: ["Jste připraveni?", "9. 12. 2026", "Dívejte se pozorně"],
+    waiting: ["Jste připraveni?", "{datum}", "Dívejte se pozorně"],
     running: ["Jste připraveni?", "Něco se chystá…", "Dívejte se pozorně"],
     ended: []
   };
@@ -97,6 +97,28 @@
       setText(byId("endTime"), "v " + f.time);
       setText(byId("tzText"), f.zone ? "pražský čas · " + f.zone : "pražský čas");
     }
+    // datum odhalení i v patičce a na klapce (scéna = den, záběr = měsíc)
+    var p = endParts();
+    if (p) {
+      setText(byId("footDate"), p.d + ". " + p.m + ". " + p.y);
+      setText(byId("clapScene"), String(p.d));
+      setText(byId("clapTake"), String(p.m));
+      setText(byId("clapDate"), pad2(p.d) + " · " + pad2(p.m) + " · " + p.y);
+    }
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* Den, měsíc a rok odhalení v pražském čase, nebo null bez podpory Intl. */
+  function endParts() {
+    try {
+      var parts = new Intl.DateTimeFormat("cs-CZ", {
+        timeZone: "Europe/Prague", day: "numeric", month: "numeric", year: "numeric"
+      }).formatToParts(new Date(Date.parse(current().endAt)));
+      var out = {};
+      parts.forEach(function (x) { if (x.type === "day" || x.type === "month" || x.type === "year") out[x.type.charAt(0)] = parseInt(x.value, 10); });
+      return out.d && out.m && out.y ? out : null;
+    } catch (e) { return null; }
   }
 
   function noteFor(ph) {
@@ -138,12 +160,18 @@
     clearInterval(teaserTimer);
     var el = byId("teaser");
     var lines = TEASERS[ph] || [];
+    function line(i) {
+      var t = lines[i] || "";
+      if (t !== "{datum}") return t;
+      var p = endParts();
+      return p ? p.d + ". " + p.m + ". " + p.y : "Brzy";
+    }
     teaserIndex = 0;
-    scrambleTo(el, lines[0] || "");
+    scrambleTo(el, line(0));
     if (lines.length < 2) return;
     teaserTimer = setInterval(function () {
       teaserIndex = (teaserIndex + 1) % lines.length;
-      scrambleTo(el, lines[teaserIndex]);
+      scrambleTo(el, line(teaserIndex));
     }, TEASER_EVERY);
   }
 
